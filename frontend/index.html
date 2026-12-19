@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmartHome-Aura | Adaptive Climate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+ <div class="brand"><div class="brand-icon">⌂</div><div><b>SmartHome</b><small>AURA INTELLIGENCE</small></div></div>
+ <div class="nav-label">WORKSPACE</div>
+ <button class="nav active" data-page="overview">▦ <span>Vue générale</span></button>
+ <button class="nav" data-page="sensors">◉ <span>Capteurs simulés</span></button>
+ <button class="nav" data-page="habits">◷ <span>Habitudes utilisateur</span></button>
+ <button class="nav" data-page="history">☷ <span>Historique</span></button>
+ <button class="nav" data-page="settings">⚙ <span>Paramètres</span></button>
+ <div class="sidebar-bottom"><div class="online-dot"></div><span>Système opérationnel</span><small>Prototype Aura-inspired</small></div>
+</aside>
+<main class="main">
+<header class="topbar"><div><div class="eyebrow">SMART HOME / CLIMATE CONTROL</div><h1 id="page-title">Vue générale</h1></div><div class="top-actions"><span class="live"><i></i> SIMULATION ACTIVE</span><div class="avatar">SH</div></div></header>
+<section id="page-overview" class="page">
+ <div class="welcome"><div><span class="eyebrow light">ENVIRONMENTAL INTELLIGENCE</span><h2>Votre maison, <em>à l'écoute.</em></h2><p>Le système analyse le contexte et anticipe vos besoins de confort.</p></div><div class="welcome-mark">⌂</div></div>
+ <div class="metrics">
+  <article class="metric"><div class="metric-head">Température intérieure <span>◉</span></div><div class="metric-value" id="indoor">30.0<span>°C</span></div><div class="metric-foot">Température mesurée</div></article>
+  <article class="metric"><div class="metric-head">Présence utilisateur <span>♙</span></div><div class="metric-value word" id="presence">Absent</div><div class="metric-foot" id="presence-foot">Maison inoccupée</div></article>
+  <article class="metric"><div class="metric-head">Retour estimé <span>◷</span></div><div class="metric-value" id="arrival">18:00</div><div class="metric-foot">Prédiction contextuelle</div></article>
+  <article class="metric metric-ac"><div class="metric-head">Climatiseur <span>❄</span></div><div class="metric-value word" id="ac-status">OFF</div><div class="metric-foot" id="ac-foot">Cible : 24°C</div></article>
+ </div>
+ <div class="content-grid">
+  <article class="panel climate-panel"><div class="panel-title"><div><span class="eyebrow">ACTUATOR</span><h3>Contrôle climatique</h3></div><span class="pill" id="mode-pill">MODE AUTO</span></div>
+   <div class="climate-center"><div class="climate-icon">❄</div><div><strong id="target-temp">24°</strong><span>Température cible</span></div></div>
+   <div class="button-row"><button class="btn btn-primary" id="eval-btn">↻ Analyser le contexte</button><button class="btn btn-quiet" id="manual-on">Allumer</button><button class="btn btn-quiet" id="manual-off">Éteindre</button></div>
+  </article>
+  <article class="panel decision-panel"><div class="panel-title"><div><span class="eyebrow">REASONING ENGINE</span><h3>Dernière décision</h3></div><span class="decision-dot"></span></div>
+   <div class="decision-action" id="decision-action">En attente d'analyse</div><p id="decision-reason">Lancez une analyse pour obtenir une décision contextualisée.</p><div class="rule-line"><span>RÈGLE ACTIVÉE</span><b id="decision-rule">—</b></div>
+  </article>
+ </div>
+ <article class="panel flow-panel"><div class="panel-title"><div><span class="eyebrow">AURA-INSPIRED PIPELINE</span><h3>Cycle de décision contextuelle</h3></div><span class="subtle">Traitement en temps réel</span></div>
+  <div class="pipeline"><div class="pipe-step"><i>◉</i><b>Observer</b><small>Capteurs</small></div><span>→</span><div class="pipe-step"><i>▤</i><b>Contextualiser</b><small>Contexte</small></div><span>→</span><div class="pipe-step"><i>✧</i><b>Raisonner</b><small>Analyse</small></div><span>→</span><div class="pipe-step"><i>⑂</i><b>Décider</b><small>Règles</small></div><span>→</span><div class="pipe-step"><i>❄</i><b>Agir</b><small>Climatiseur</small></div></div>
+ </article>
+</section>
+<section id="page-sensors" class="page hidden">
+ <div class="section-intro"><p>Modifiez les valeurs des capteurs virtuels puis lancez une évaluation contextuelle.</p></div>
+ <div class="two-col"><article class="panel form-panel"><div class="panel-title"><h3>Environnement</h3><span class="pill">SIMULATOR</span></div>
+ <label>Température intérieure <output id="in-val">30°C</output><input id="in-temp" type="range" min="10" max="40" value="30"></label>
+ <label>Température extérieure <output id="out-val">35°C</output><input id="out-temp" type="range" min="0" max="45" value="35"></label>
+ <label>Heure simulée<input id="sim-time" type="time" value="17:00"></label>
+ <label>Heure de retour prévue<input id="expected" type="time" value="18:00"></label>
+ <label class="check"><input id="window" type="checkbox"> Fenêtre ouverte</label>
+ <label class="check"><input id="present" type="checkbox"> Utilisateur présent à la maison</label>
+ <button class="btn btn-primary full" id="save-sensors">Enregistrer les capteurs & analyser</button></article>
+ <article class="panel"><div class="panel-title"><h3>État du contexte</h3><span class="pill">CONTEXT SNAPSHOT</span></div><div id="context-summary" class="context-summary"></div><div class="hint">Les capteurs sont simulés : aucune connexion matérielle n'est nécessaire.</div></article></div>
+</section>
+<section id="page-habits" class="page hidden">
+ <div class="section-intro"><p>Enregistrez les heures de retour observées. Une moyenne mobile exponentielle met à jour la prédiction.</p></div>
+ <div class="two-col"><article class="panel form-panel"><div class="panel-title"><h3>Apprentissage des habitudes</h3></div><label>Heure de retour observée<input id="arrival-input" type="time" value="18:00"></label><button class="btn btn-primary full" id="add-arrival">+ Enregistrer une arrivée</button><div class="hint">Alpha = 0,3 par défaut. Les observations récentes ont davantage de poids.</div></article>
+ <article class="panel"><span class="eyebrow">PRÉDICTION EMA</span><div class="big-prediction" id="predicted">18:00</div><p class="muted">Heure de retour estimée</p><div class="rule-line"><span>COEFFICIENT ALPHA</span><b id="alpha-view">0.30</b></div><div id="arrival-count" class="muted">Aucune observation enregistrée.</div></article></div>
+ <article class="panel"><div class="panel-title"><h3>Observations enregistrées</h3></div><div id="arrival-list" class="history-list"></div></article>
+</section>
+<section id="page-history" class="page hidden"><div class="section-intro"><p>Traçabilité des contextes, des règles activées et des actions simulées.</p></div><article class="panel"><div class="panel-title"><h3>Journal des décisions</h3><button class="btn btn-quiet" id="refresh-history">Actualiser</button></div><div id="history-list" class="history-list"></div></article></section>
+<section id="page-settings" class="page hidden"><div class="section-intro"><p>Configurez les paramètres du moteur adaptatif.</p></div><article class="panel form-panel settings-form"><label>Température de confort (°C)<input id="pref-temp" type="number" min="16" max="30" step=".5" value="24"></label><label>Fenêtre d'anticipation (minutes)<input id="anticipation" type="number" min="5" max="180" value="60"></label><label>Coefficient EMA (0.05 à 1)<input id="alpha" type="number" min=".05" max="1" step=".05" value=".3"></label><label class="check"><input id="auto-mode" type="checkbox" checked> Mode automatique activé</label><button class="btn btn-primary" id="save-settings">Enregistrer les paramètres</button><button class="btn btn-danger" id="reset">Réinitialiser la simulation</button></article></section>
+<footer>SmartHome-Aura · Prototype académique inspiré des principes du middleware Aura · Actionneur simulé</footer>
+</main></div>
+<div id="toast" class="toast"></div>
+<script src="/app.js"></script>
+</body></html>
